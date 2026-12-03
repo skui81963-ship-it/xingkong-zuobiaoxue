@@ -13,7 +13,6 @@
 */
 
 var SkyPractice = (function () {
-  /* 与 stargaze-stars.js 中 sky 字段对应的 J2000.0 赤经、赤纬（度）。 */
   var STORE_KEY = "xingkong-practice";
   var LABELS = { alt: "高度角", az: "方位角", lst: "地方恒星时" };
 
@@ -94,6 +93,8 @@ var SkyPractice = (function () {
   function parseDeg(raw) {
     if (raw == null) return NaN;
     var text = String(raw).trim();
+    /* 手机键盘和中文输入法会打出 −、＋、全角句号，或在数字后面带上度。 */
+    text = text.replace(/[°度]/g, "");
     text = text.replace(/−/g, "-").replace(/＋/g, "+").replace(/。/g, ".");
     text = text.replace(/\s+/g, "");
     if (!text || text === "-" || text === "+") return NaN;
@@ -142,6 +143,7 @@ var SkyPractice = (function () {
     var good = [];
     var bad = [];
     var missing = false;
+    var azOutOfRange = false;
     var i;
     for (i = 0; i < asks.length; i++) {
       var key = asks[i];
@@ -151,12 +153,24 @@ var SkyPractice = (function () {
         missing = true;
         continue;
       }
+      /* 方位角收在 0° 到 360°。490° 和 130° 差整圈，但不能算对。 */
+      if (key === "az" && (value < 0 || value > 360)) {
+        azOutOfRange = true;
+        continue;
+      }
       var diff = key === "alt" ? Math.abs(value - truth[key]) : circularDiff(value, truth[key]);
       if (diff <= tol + 1e-9) good.push(LABELS[key] || key);
       else bad.push(LABELS[key] || key);
     }
     if (missing) {
       showFeedback(form, "请把要读的数填上。用普通数字即可，地平线以下写成负数，例如 -10。", false);
+      return false;
+    }
+    if (azOutOfRange) {
+      var prefix = "";
+      if (good.length) prefix += good.join("和") + "对了。";
+      if (bad.length) prefix += bad.join("和") + "还没对上。";
+      showFeedback(form, prefix + "方位角要写在 0° 到 360° 之间。比 360° 大就先减掉 360°，负数先加上 360°。", false);
       return false;
     }
     if (!bad.length) {

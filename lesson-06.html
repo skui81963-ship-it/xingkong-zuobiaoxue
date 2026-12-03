@@ -140,14 +140,14 @@
             </details>
           </li>
           <li>
-            <p><strong>例 2。</strong>悉尼：南纬 33.87°、东经 151.21°、时区 +10，当地 2026-01-15 21:00，看天狼（赤经 101.287°，赤纬 −16.716°）。南纬要带负号。求高度角和方位角。</p>
+            <p><strong>例 2。</strong>悉尼：南纬 33.87°、东经 151.21°，当地 2026-01-15 21:00，看天狼（赤经 101.287°，赤纬 −16.716°）。按标准时 UTC+10 计算（1 月悉尼墙上的钟是夏令时 UTC+11，同一瞬间墙上是 22:00）。南纬要带负号。求高度角和方位角。</p>
             <details class="answer worked-answer">
               <summary>点击查看解答</summary>
               <ol>
                 <li>世界时 = 21:00 − 10 小时 = 11:00 UT，日期仍是 2026-01-15。</li>
                 <li>1 月改成上一年的 13 月：Y = 2025，M = 13，日 = 15 + 11/24 = 15.458333。A = 20，B = −13。</li>
                 <li>JD = floor(365.25 × 6741) + floor(30.6001 × 14) + 15.458333 − 13 − 1524.5 = 2462150 + 428 + 15.458333 − 1537.5 = 2461055.95833。</li>
-                <li>D = 9510.95833，T = 0.260396。GMST ≈ 280.46061837 + 360.98564736629 × 9510.95833 = 3433599.912°。去掉整圈：3433599.912 − 9537 × 360 = 279.912°。</li>
+                <li>D = 9510.95833333，T = 0.260396。大项 280.46061837 + 360.98564736629 × 9510.95833333 = 3433599.912°。D 若只写 9510.95833，乘积是 3433599.910°。T² 项很小，不改变 3433599.912°。去掉整圈：3433599.912 − 9537 × 360 = 279.912°。</li>
                 <li>LST = 279.912° + 151.21° = 431.122°，再减 360° 得 71.122° = 4 时 44 分 29 秒。</li>
                 <li>时角 H = 71.122° − 101.287° = −30.165°。还在子午圈东边。</li>
                 <li>sin h = sin(−33.87°) sin(−16.716°) + cos(−33.87°) cos(−16.716°) cos(−30.165°) = 0.1603 + 0.6875 = 0.8478。更细一点是 0.84783，h = arcsin(0.84783) = 57.98°。</li>
@@ -164,14 +164,14 @@
         <ol class="practice-list">
           <li class="practice-task">
             <p class="practice-kicker">练习 1</p>
-            <p>打开和计算器默认值相同的时刻：北京 2026-03-20 20:00。织女在地平线以下，点不到。读右侧面板「织女此刻」的高度角和方位角。地平线以下写成负数。</p>
+            <p>打开和计算器默认值相同的时刻：北京 2026-03-20 20:00。织女在地平线以下，点不到。读控制面板里的「织女此刻」的高度角和方位角。地平线以下写成负数，例如 −10。</p>
             <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T20:00&amp;star=vega">去虚拟观星</a></p>
-            <form class="practice-form" action="#" data-practice="l6a" data-star="vega" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+            <form class="practice-form" action="#" novalidate data-practice="l6a" data-star="vega" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
               <label>高度角（度）
-                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off" placeholder="-10">
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off" placeholder="-10">
               </label>
               <label>方位角（度）
-                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="az" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <button type="submit">核对</button>
               <p class="practice-feedback" role="status"></p>
@@ -180,18 +180,18 @@
           </li>
           <li class="practice-task is-challenge">
             <p class="practice-kicker">小挑战</p>
-            <p>到悉尼（南纬 33.87°、东经 151.21°、时区 +10）2026-01-15 21:00，找到天狼星，读出高度角和方位角。南半球的高度可以比北京高很多。</p>
+            <p>到悉尼（南纬 33.87°、东经 151.21°）2026-01-15 21:00，找到天狼星，读出高度角和方位角。按标准时 UTC+10 计算（墙上钟是 22:00）。南半球的高度可以比北京高很多。</p>
             <p><a class="practice-go" href="stargazing.html?city=sydney&amp;time=2026-01-15T21:00&amp;star=sirius&amp;zoom=1.4">去虚拟观星</a></p>
-            <form class="practice-form" action="#" data-practice="l6b" data-star="sirius" data-year="2026" data-month="1" data-day="15" data-hour="21" data-minute="0" data-lat="-33.87" data-lon="151.21" data-tz="10" data-ask="alt az" data-tol="2">
+            <form class="practice-form" action="#" novalidate data-practice="l6b" data-star="sirius" data-year="2026" data-month="1" data-day="15" data-hour="21" data-minute="0" data-lat="-33.87" data-lon="151.21" data-tz="10" data-ask="alt az" data-tol="2">
               <label>高度角（度）
-                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <label>方位角（度）
-                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="az" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <button type="submit">核对</button>
               <p class="practice-feedback" role="status"></p>
-              <p class="practice-hint">南纬大约 34°，天狼赤纬 −16.7°，在这里可以升到七十多度。1 月 15 日 21:00 它还在东北方：高度大约六十度上下，方位小于 90°。时区是 +10，按钮已经设好，不要把它当成东八区。</p>
+              <p class="practice-hint">页面按标准时 UTC+10、钟面 21:00 算。不要只把时区改成夏令时 +11，除非钟也改成 22:00。天狼还在东北方：高度大约六十度上下，方位小于 90°。</p>
             </form>
           </li>
         </ol>

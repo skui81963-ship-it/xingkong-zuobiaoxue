@@ -153,12 +153,12 @@
             <p class="practice-kicker">练习 1</p>
             <p>在北京 2027-01-01 21:00 找到天狼星，读出它的高度角和方位角。方位从正北向东量。</p>
             <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2027-01-01T21:00&amp;star=sirius&amp;zoom=1.6">去虚拟观星</a></p>
-            <form class="practice-form" action="#" data-practice="l2a" data-star="sirius" data-year="2027" data-month="1" data-day="1" data-hour="21" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+            <form class="practice-form" action="#" novalidate data-practice="l2a" data-star="sirius" data-year="2027" data-month="1" data-day="1" data-hour="21" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
               <label>高度角（度）
-                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <label>方位角（度）
-                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="az" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <button type="submit">核对</button>
               <p class="practice-feedback" role="status"></p>
@@ -169,12 +169,12 @@
             <p class="practice-kicker">小挑战</p>
             <p>还是北京、还是天狼。把时间改到 2027-01-02 01:00（同一夜再过约 4 小时），重新读高度角和方位角。看它是不是往西边、往更高处去了。</p>
             <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2027-01-02T01:00&amp;star=sirius&amp;zoom=1.6">去虚拟观星</a></p>
-            <form class="practice-form" action="#" data-practice="l2b" data-star="sirius" data-year="2027" data-month="1" data-day="2" data-hour="1" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+            <form class="practice-form" action="#" novalidate data-practice="l2b" data-star="sirius" data-year="2027" data-month="1" data-day="2" data-hour="1" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
               <label>高度角（度）
-                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <label>方位角（度）
-                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="az" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <button type="submit">核对</button>
               <p class="practice-feedback" role="status"></p>

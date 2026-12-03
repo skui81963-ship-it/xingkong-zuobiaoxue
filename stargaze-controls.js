@@ -337,7 +337,11 @@ var StarGazeControls = (function () {
     var hor = StarGazeAstro.horizontal(star.ra, star.dec, lst, state.lat);
     state.basis = StarGazeAstro.lookAtAltAz(hor.alt, hor.az);
     if (hor.alt < 0) {
-      status(name + "在地平线以下，地面把它挡住了，点不到。织女可以看右侧「织女此刻」。");
+      if (key === "vega") {
+        status(name + "在地平线以下，地面把它挡住了，点不到。请看控制面板里的「织女此刻」。");
+      } else {
+        status(name + "在地平线以下，地面把它挡住了，点不到。换一个它升起来的时刻再看。");
+      }
     } else {
       status("已把" + name + "移到画面中央。点一下它，左上角会写出高度和方位。");
     }
@@ -655,9 +659,15 @@ var StarGazeControls = (function () {
     if (typeof URLSearchParams !== "function") return;
     var q = new URLSearchParams(window.location.search);
     if (!q.toString()) return;
-    if (q.get("city") && city.querySelector("option[value='" + q.get("city") + "']")) {
-      city.value = q.get("city");
-      applyCity();
+    var cityId = q.get("city");
+    if (cityId) {
+      var safeCity = (window.CSS && typeof window.CSS.escape === "function")
+        ? window.CSS.escape(cityId)
+        : (/^[\w-]+$/.test(cityId) ? cityId : "");
+      if (safeCity && city.querySelector("option[value='" + safeCity + "']")) {
+        city.value = cityId;
+        applyCity();
+      }
     }
     if (q.get("lat")) latInput.value = q.get("lat");
     if (q.get("lon")) lonInput.value = q.get("lon");
@@ -669,7 +679,18 @@ var StarGazeControls = (function () {
     if (q.get("time")) {
       var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec(q.get("time"));
       if (m) {
-        state.utcMs = StarGazeAstro.utcMsFromLocal(+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0), state.tz);
+        var year = +m[1];
+        var month = +m[2];
+        var day = +m[3];
+        var hour = +m[4];
+        var minute = +m[5];
+        var second = +(m[6] || 0);
+        /* 月份、日、时、分超出范围时不要让 Date 自己进位，否则 13 月会悄悄变成明年。 */
+        var daysInMonth = month >= 1 && month <= 12 ? new Date(Date.UTC(year, month, 0)).getUTCDate() : 0;
+        if (month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth &&
+            hour <= 23 && minute <= 59 && second <= 59) {
+          state.utcMs = StarGazeAstro.utcMsFromLocal(year, month, day, hour, minute, second, state.tz);
+        }
       }
     }
     if (q.get("view") === "outside" || q.get("view") === "ground") {

@@ -706,8 +706,9 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /*
-  例题和虚拟实践。颜色都用上面的变量，换主题时跟着走。
-  解答用 details：summary 可以用键盘聚焦，回车或空格展开。
+  例题和虚拟实践。颜色只用 :root 里的变量
+  （--gold-border、--gold-wash、--panel-inset、--ink-on-gold、--gold-border-strong），
+  换主题时跟着走。解答用 details：summary 可以用键盘聚焦，回车或空格展开。
 */
 .worked {
   margin-top: 0.4rem;
@@ -726,9 +727,9 @@ input[type="range"]::-moz-range-thumb {
   display: inline-block;
   margin-top: 0.15rem;
   padding: 0.15rem 0.55rem;
-  border: 1px solid rgba(230, 194, 122, 0.45);
+  border: 1px solid var(--gold-border);
   border-radius: 999px;
-  background: rgba(230, 194, 122, 0.1);
+  background: var(--gold-wash);
 }
 
 .worked-answer ol,
@@ -750,14 +751,14 @@ input[type="range"]::-moz-range-thumb {
 .practice-task {
   margin: 0 0 0.9rem;
   padding: 0.85rem 0.95rem 0.95rem;
-  background: rgba(8, 12, 24, 0.55);
+  background: var(--panel-inset);
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow-wrap: break-word;
 }
 
 .practice-task.is-challenge {
-  border-color: rgba(230, 194, 122, 0.5);
+  border-color: var(--gold-border);
 }
 
 .practice-kicker {
@@ -778,7 +779,7 @@ input[type="range"]::-moz-range-thumb {
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
   background: var(--gold);
-  color: #241c0e;
+  color: var(--ink-on-gold);
   text-decoration: none;
   font-size: 0.98rem;
   line-height: 1.4;
@@ -786,7 +787,7 @@ input[type="range"]::-moz-range-thumb {
 
 .practice-go:hover {
   background: var(--gold-strong);
-  color: #241c0e;
+  color: var(--ink-on-gold);
 }
 
 .practice-form {
@@ -821,7 +822,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .practice-form button:hover {
-  border-color: rgba(230, 194, 122, 0.7);
+  border-color: var(--gold-border-strong);
 }
 
 .practice-feedback {
@@ -855,6 +856,23 @@ input[type="range"]::-moz-range-thumb {
 
   .practice-form button {
     flex: 1 1 100%;
+  }
+}
+
+/* 很窄的手机：课文列表的缩进和练习卡片的内边距再收一点，输入框才不会挤成一条。 */
+@media (max-width: 400px) {
+  .note ol.worked,
+  .note ol.practice-list {
+    padding-left: 0.85rem;
+  }
+
+  .worked-answer ol,
+  .worked-answer ul {
+    padding-left: 1rem;
+  }
+
+  .practice-task {
+    padding: 0.55rem 0.5rem 0.65rem;
   }
 }
 

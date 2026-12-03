@@ -136,28 +136,28 @@
         <ol class="practice-list">
           <li class="practice-task">
             <p class="practice-kicker">练习 1</p>
-            <p>在北京 2026-03-20 20:00 找到天狼星，读出高度角。天狼赤纬大约 −16.7°。先在纸上估一下：北纬 40° 时，它的中天高度大约是 90° − 40° + (−16.7°) ≈ 33°。这一刻它接近中天。</p>
-            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T20:00&amp;star=sirius&amp;zoom=1.5">去虚拟观星</a></p>
-            <form class="practice-form" action="#" data-practice="l3a" data-star="sirius" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt" data-tol="2">
+            <p>在北京 2026-09-05 20:30 找到河鼓二（天鹰座，夏季大三角里靠南的那颗），读出高度角。它的赤纬大约 +8.9°。先在纸上估一下：北纬 40° 时，中天高度大约是 90° − 40° + 8.9° ≈ 59°。这一刻它接近中天。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-09-05T20:30&amp;star=altair&amp;zoom=1.5">去虚拟观星</a></p>
+            <form class="practice-form" action="#" novalidate data-practice="l3a" data-star="altair" data-year="2026" data-month="9" data-day="5" data-hour="20" data-minute="30" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt" data-tol="2">
               <label>高度角（度）
-                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <button type="submit">核对</button>
               <p class="practice-feedback" role="status"></p>
-              <p class="practice-hint">中天高度大约是 90° − 纬度 + 赤纬。天狼赤纬大约 −17°，北京北纬 40°，上限大约 33°。20:00 它还略偏西，高度比这个上限再低大约 1°，仍是三十度上下。</p>
+              <p class="practice-hint">河鼓二赤纬大约 +9°，中天高度大约 59°。20:30 接近中天，高度应在五十多度，比这个上限略低。</p>
             </form>
           </li>
           <li class="practice-task is-challenge">
             <p class="practice-kicker">小挑战</p>
-            <p>地点不变，只把时间改成同一天 22:00，再读天狼的高度角。它的赤经、赤纬一个数都没变。高度变了没有？</p>
-            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T22:00&amp;star=sirius&amp;zoom=1.5">去虚拟观星</a></p>
-            <form class="practice-form" action="#" data-practice="l3b" data-star="sirius" data-year="2026" data-month="3" data-day="20" data-hour="22" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt" data-tol="2">
+            <p>地点不变，只把时间改成同一天 22:30，再读河鼓二的高度角。它的赤经、赤纬一个数都没变。高度变了没有？</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-09-05T22:30&amp;star=altair&amp;zoom=1.5">去虚拟观星</a></p>
+            <form class="practice-form" action="#" novalidate data-practice="l3b" data-star="altair" data-year="2026" data-month="9" data-day="5" data-hour="22" data-minute="30" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt" data-tol="2">
               <label>高度角（度）
-                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
               </label>
               <button type="submit">核对</button>
               <p class="practice-feedback" role="status"></p>
-              <p class="practice-hint">赤道坐标不跟钟走，地平高度会走。22:00 天狼已经过了中天，往西南落，高度应明显低于 20:00 的三十多度，掉到二十度出头。</p>
+              <p class="practice-hint">赤道坐标不跟钟走，地平高度会走。22:30 河鼓二已经过了中天，往西南落，高度比 20:30 低一些，仍在五十度出头。</p>
             </form>
           </li>
         </ol>
