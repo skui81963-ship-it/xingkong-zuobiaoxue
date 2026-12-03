@@ -4,7 +4,16 @@
   深葵夜的引擎。页面只负责引用脚本，并调用 Shenkuiye.start(配置)。
   台词在 mascot-persona.js，事件表在 mascot-events.js，测验在 quizzes/。
   普通脚本，没有 type="module"，file:// 直接打开也能跑。
-  在线月相来自美国海军天文台的公开接口；失败就用下面这个本地公式。
+
+  她现在有三个出场方式，都由读者主动触发，没有任何自动弹出：
+    1. 全站右下角一个圆形小头像，点开是一块小面板（一句话、换一句、复习入口、先收起）。
+    2. 首页的欢迎卡：页面里写好的一块内嵌卡片，这里只负责把欢迎语和表情填进去。
+    3. 课文页的复习测验：读者点「和深葵夜一起复习」才会全屏打开。
+  表情图只在用到时才下载，不预加载。
+
+  月相：先用下面的本地公式，立刻可用，不等任何网络。
+  在线月相（美国海军天文台的公开接口）只在读者第一次点开面板时才后台去取，
+  取不到就继续用本地公式，不会拖慢任何界面。
 
   月相公式对照过这些已知时刻，相位差都在大约半天以内，
   多数在几小时内，足够判断「今晚是哪一种月相」：
@@ -27,23 +36,24 @@
     lastQuarter: "下弦月",
     waningCrescent: "残月"
   };
-  var KEY_HIDDEN = "shenkuiye.hidden";
-  var KEY_WELCOME = "shenkuiye.welcomeDay";
+  /* 「先收起」只管这一次访问（sessionStorage）：关掉标签页再来，小头像就回来了。 */
+  var KEY_AWAY = "shenkuiye.awayThisVisit";
+  /* 小圆点只在读者第一次点开面板之前出现，不闪烁。 */
+  var KEY_SEEN = "shenkuiye.avatarSeen";
 
   var state = {
     root: "mascot/",
-    page: "home",
+    page: "companion",
     lesson: "",
     online: [],
+    onlineAsked: false,
     mode: "",
-    welcomeLines: [],
-    welcomeAt: 0,
-    sideAt: 0,
-    hidden: false,
-    hideToken: 0,
+    sideAt: -1,
     bank: null,
     quiz: null,
-    resume: null
+    resume: null,
+    returnFocus: null,
+    scrollTimer: 0
   };
 
   function persona() {
@@ -271,25 +281,6 @@
     });
   }
 
-  function waitOnline(ms) {
-    return new Promise(function (resolve) {
-      var done = false;
-      var timer = setTimeout(function () {
-        if (!done) {
-          done = true;
-          resolve();
-        }
-      }, ms);
-      loadOnline(ms).then(function () {
-        if (!done) {
-          done = true;
-          clearTimeout(timer);
-          resolve();
-        }
-      });
-    });
-  }
-
   function withOnline(moon, now) {
     var phases = state.online;
     if (!phases || !phases.length) return moon;
@@ -382,14 +373,6 @@
     img.alt = "深葵夜" + (names[name] ? "，" + names[name] : "");
   }
 
-  function preload() {
-    var names = persona().expressions || { normal: "", smug: "", angry: "", shy: "", worried: "" };
-    Object.keys(names).forEach(function (name) {
-      var img = new Image();
-      img.src = state.root + "img/" + name + ".webp";
-    });
-  }
-
   function paintLine(line) {
     setSprite(state.sprite, line && line.expression);
     state.textEl.textContent = "";
@@ -429,13 +412,32 @@
     resetOverlay();
   }
 
+
+  function sessionGet(key) {
+    try {
+      return sessionStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function sessionSet(key, value) {
+    try {
+      sessionStorage.setItem(key, value);
+    } catch (err) {
+      /* 存不了也没关系，只是「先收起」不会跨页记住。 */
+    }
+  }
+
   function showOverlay() {
+    state.returnFocus = document.activeElement;
     state.lockY = window.scrollY || document.documentElement.scrollTop || 0;
     document.body.style.top = "-" + state.lockY + "px";
     document.body.classList.add("sk-lock");
     state.overlay.hidden = false;
     alignOverlay();
     window.requestAnimationFrame(alignOverlay);
+    if (state.skip && state.skip.focus) state.skip.focus();
   }
 
   function hideOverlay() {
@@ -447,93 +449,117 @@
     document.body.classList.remove("sk-lock");
     document.body.style.top = "";
     window.scrollTo(0, y);
-  }
-
-  function markWelcome() {
-    storageSet(KEY_WELCOME, dayKey(new Date()));
-  }
-
-  function showDock() {
-    state.hideToken += 1;
-    state.hidden = false;
-    storageSet(KEY_HIDDEN, "0");
-    state.recall.hidden = true;
-    state.dock.hidden = false;
-    document.body.classList.add("sk-has-dock");
-    setSprite(state.miniImg, "normal");
-  }
-
-  function hideDock() {
-    state.hidden = true;
-    storageSet(KEY_HIDDEN, "1");
-    state.dock.hidden = true;
-    state.bubble.hidden = true;
-    document.body.classList.remove("sk-has-dock");
-    state.recall.hidden = false;
-  }
-
-  function renderWelcome() {
-    var line = state.welcomeLines[state.welcomeAt];
-    if (!line) {
-      finishWelcome();
-      return;
+    var back = state.returnFocus;
+    state.returnFocus = null;
+    if (back && back.focus && document.body.contains(back)) {
+      try {
+        back.focus({ preventScroll: true });
+      } catch (err) {
+        back.focus();
+      }
     }
-    state.choicesEl.textContent = "";
-    state.progressEl.textContent = "";
-    state.hintEl.hidden = false;
-    state.hintEl.textContent = state.welcomeAt + 1 >= state.welcomeLines.length ? "点击开始" : "点击继续";
-    paintLine(line);
   }
 
-  function finishWelcome() {
-    markWelcome();
-    hideOverlay();
-    state.mode = "dock";
-    showDock();
+  /* ---------- 右下角小头像和小面板 ---------- */
+
+  function showAvatar() {
+    state.avatar.hidden = false;
+    document.body.classList.add("sk-has-avatar");
   }
 
-  function openWelcome() {
-    state.mode = "welcome";
-    state.welcomeLines = buildWelcome(context(new Date()));
-    state.welcomeAt = 0;
-    state.skip.textContent = "跳过";
-    state.skip.hidden = false;
-    if (state.dock) state.dock.hidden = true;
-    showOverlay();
-    renderWelcome();
+  function hideAvatar() {
+    closePanel(false);
+    state.avatar.hidden = true;
+    document.body.classList.remove("sk-has-avatar");
   }
 
-  function onMini() {
+  function currentPool() {
     var pool = sidePool(context(new Date()));
-    if (!pool.length) return;
-    if (!state.bubble.hidden) state.sideAt = (state.sideAt + 1) % pool.length;
-    var line = pool[state.sideAt % pool.length];
-    setSprite(state.miniImg, line.expression);
-    state.bubble.textContent = line.text;
-    state.bubble.hidden = false;
+    if (!pool.length) pool = buildWelcome(context(new Date()));
+    return pool;
   }
 
-  function onHide() {
-    var line = persona().farewell || { expression: "shy", text: "可以。我避开。" };
-    setSprite(state.miniImg, line.expression);
-    state.bubble.textContent = line.text;
-    state.bubble.hidden = false;
-    state.hideToken += 1;
-    var token = state.hideToken;
-    setTimeout(function () {
-      if (token !== state.hideToken) return;
-      hideDock();
-    }, 1400);
+  function renderPanelLine() {
+    var pool = currentPool();
+    if (state.sideAt < 0) {
+      var ctx = context(new Date());
+      state.sideAt = hash(ctx.dayKey + ctx.slot) % pool.length;
+    }
+    var line = pool[state.sideAt % pool.length] || { expression: "normal", text: "观星者，你来了。" };
+    setSprite(state.panelImg, line.expression);
+    state.panelImg.alt = "";
+    state.panelText.textContent = line.text || "";
+    state.nextBtn.hidden = pool.length < 2;
   }
 
-  function onRecall() {
-    showDock();
-    markWelcome();
-    var line = persona().recall;
+  function openPanel() {
+    if (!state.panel.hidden) return;
+    renderPanelLine();
+    state.panel.hidden = false;
+    state.avatar.setAttribute("aria-expanded", "true");
+    state.avatar.classList.remove("sk-unseen");
+    storageSet(KEY_SEEN, "1");
+    state.panel.focus();
+    if (!state.onlineAsked) {
+      state.onlineAsked = true;
+      loadOnline(4000);
+    }
+  }
+
+  function closePanel(restoreFocus) {
+    if (!state.panel || state.panel.hidden) return;
+    var hadFocus = state.panel.contains(document.activeElement);
+    state.panel.hidden = true;
+    state.avatar.setAttribute("aria-expanded", "false");
+    if ((restoreFocus || hadFocus) && !state.avatar.hidden) state.avatar.focus();
+  }
+
+  function togglePanel() {
+    if (state.panel.hidden) openPanel();
+    else closePanel(true);
+  }
+
+  function nextLine() {
+    state.sideAt += 1;
+    renderPanelLine();
+  }
+
+  function awayThisVisit() {
+    sessionSet(KEY_AWAY, "1");
+    hideAvatar();
+  }
+
+  function onDocumentClick(event) {
+    if (!state.panel || state.panel.hidden) return;
+    var target = event.target;
+    if (state.panel.contains(target) || state.avatar.contains(target)) return;
+    closePanel(false);
+  }
+
+  function onScroll() {
+    if (!state.avatar) return;
+    state.avatar.classList.add("sk-quiet");
+    clearTimeout(state.scrollTimer);
+    state.scrollTimer = setTimeout(function () {
+      state.avatar.classList.remove("sk-quiet");
+    }, 700);
+  }
+
+  /* ---------- 首页欢迎卡：HTML 里已经写好，这里只填欢迎语和表情 ---------- */
+
+  function fillWelcomeCard() {
+    var card = document.querySelector("[data-sk-welcome]");
+    if (!card) return;
+    var lines = buildWelcome(context(new Date()));
+    var line = lines[0];
     if (!line) return;
-    setSprite(state.miniImg, line.expression);
-    state.bubble.textContent = line.text;
-    state.bubble.hidden = false;
+    var text = card.querySelector("[data-sk-welcome-text]");
+    var img = card.querySelector("[data-sk-welcome-img]");
+    if (text && line.text) text.textContent = line.text;
+    if (img) {
+      setSprite(img, line.expression);
+      img.alt = "";
+    }
   }
 
   function mountQuizButton() {
@@ -563,6 +589,7 @@
 
   function openQuiz() {
     if (!state.bank) return;
+    closePanel(false);
     state.quiz = {
       index: -1,
       phase: "intro",
@@ -574,8 +601,6 @@
     };
     state.mode = "quiz";
     state.skip.textContent = "先停一下";
-    state.skip.hidden = false;
-    if (state.dock) state.dock.hidden = true;
     if (state.resume) {
       state.resume.remove();
       state.resume = null;
@@ -722,14 +747,11 @@
 
   function closeQuiz() {
     hideOverlay();
-    state.mode = "dock";
-    state.skip.textContent = "跳过";
+    state.mode = "";
     if (state.resume) {
       state.resume.remove();
       state.resume = null;
     }
-    if (state.hidden) state.recall.hidden = false;
-    else showDock();
   }
 
   function jumpTo(href, fromSummary) {
@@ -769,7 +791,6 @@
     if (quiz.afterJump === "summary") quiz.phase = "summary";
     else if (quiz.afterJump === "next") goNextQuestion();
     state.mode = "quiz";
-    if (state.dock) state.dock.hidden = true;
     showOverlay();
     if (quiz.afterJump !== "next") renderQuiz();
     quiz.afterJump = "";
@@ -784,11 +805,6 @@
       return;
     }
     if (event.target.closest && event.target.closest("button")) return;
-    if (state.mode === "welcome") {
-      state.welcomeAt += 1;
-      renderWelcome();
-      return;
-    }
     if (state.mode !== "quiz" || !state.quiz) return;
     if (state.quiz.phase === "intro") {
       state.quiz.index = 0;
@@ -799,24 +815,68 @@
     }
   }
 
+  function trapTab(event) {
+    var items = state.overlay.querySelectorAll("button, a[href]");
+    var list = [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].offsetParent !== null || items[i] === document.activeElement) list.push(items[i]);
+    }
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function onKey(event) {
-    if (!state.overlay || state.overlay.hidden) {
-      if (event.key === "Escape" && state.bubble) state.bubble.hidden = true;
+    if (state.overlay && !state.overlay.hidden) {
+      if (event.key === "Escape") {
+        if (state.mode === "quiz") closeQuiz();
+        return;
+      }
+      if (event.key === "Tab") {
+        trapTab(event);
+        return;
+      }
+      if (event.key !== "Enter" && event.key !== " " && event.key !== "ArrowRight") return;
+      var tag = event.target && event.target.tagName;
+      if (tag === "BUTTON" || tag === "A" || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      event.preventDefault();
+      onOverlayClick({ target: state.overlay, preventDefault: function () {} });
       return;
     }
-    if (event.key === "Escape") {
-      if (state.mode === "welcome") finishWelcome();
-      else if (state.mode === "quiz") closeQuiz();
-      return;
+    if (event.key === "Escape" && state.panel && !state.panel.hidden) {
+      closePanel(true);
     }
-    if (event.key !== "Enter" && event.key !== " " && event.key !== "ArrowRight") return;
-    var tag = event.target && event.target.tagName;
-    if (tag === "BUTTON" || tag === "A" || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    event.preventDefault();
-    onOverlayClick({ target: state.overlay, preventDefault: function () {} });
+  }
+
+  function makeFace(small) {
+    var face = document.createElement("span");
+    face.className = "sk-face" + (small ? " sk-face-sm" : "");
+    var img = document.createElement("img");
+    img.alt = "";
+    img.width = 540;
+    img.height = 960;
+    img.decoding = "async";
+    face.appendChild(img);
+    return { face: face, img: img };
+  }
+
+  function makeButton(className, label) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = label;
+    return button;
   }
 
   function buildShell() {
+    /* 复习测验用的全屏层。读者点了复习才会打开。 */
     var overlay = document.createElement("div");
     overlay.className = "sk-overlay";
     overlay.hidden = true;
@@ -824,7 +884,7 @@
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", "深葵夜");
     overlay.innerHTML =
-      '<button type="button" class="sk-skip">跳过</button>' +
+      '<button type="button" class="sk-skip">先停一下</button>' +
       '<div class="sk-stage">' +
         '<div class="sk-figure"><img class="sk-sprite" alt="深葵夜"></div>' +
         '<div class="sk-box">' +
@@ -849,56 +909,83 @@
     state.nameEl.textContent = persona().name || "深葵夜";
     state.skip.addEventListener("click", function (event) {
       event.stopPropagation();
-      if (state.mode === "welcome") finishWelcome();
-      else if (state.mode === "quiz") closeQuiz();
+      if (state.mode === "quiz") closeQuiz();
     });
     overlay.addEventListener("click", onOverlayClick);
 
-    var dock = document.createElement("div");
-    dock.className = "sk-dock";
-    dock.hidden = true;
-    dock.innerHTML =
-      '<div class="sk-bubble" hidden></div>' +
-      '<button type="button" class="sk-mini" aria-label="和深葵夜说话"><img alt="深葵夜"></button>' +
-      '<button type="button" class="sk-hide">让我静静</button>';
-    document.body.appendChild(dock);
-    state.dock = dock;
-    state.bubble = dock.querySelector(".sk-bubble");
-    state.miniImg = dock.querySelector(".sk-mini img");
-    dock.querySelector(".sk-mini").addEventListener("click", onMini);
-    dock.querySelector(".sk-hide").addEventListener("click", function (event) {
-      event.stopPropagation();
-      onHide();
-    });
+    /* 右下角的小头像。表情图只下载这一张。 */
+    var avatar = document.createElement("button");
+    avatar.type = "button";
+    avatar.className = "sk-avatar";
+    avatar.setAttribute("aria-label", "和深葵夜说话");
+    avatar.setAttribute("aria-haspopup", "dialog");
+    avatar.setAttribute("aria-expanded", "false");
+    avatar.setAttribute("aria-controls", "sk-panel");
+    var face = makeFace(false);
+    avatar.appendChild(face.face);
+    var dot = document.createElement("span");
+    dot.className = "sk-dot";
+    dot.setAttribute("aria-hidden", "true");
+    avatar.appendChild(dot);
+    avatar.hidden = true;
+    avatar.addEventListener("click", togglePanel);
+    document.body.appendChild(avatar);
+    state.avatar = avatar;
+    setSprite(face.img, "normal");
+    face.img.alt = "";
+    if (storageGet(KEY_SEEN) !== "1") avatar.classList.add("sk-unseen");
 
-    var recall = document.createElement("button");
-    recall.type = "button";
-    recall.className = "sk-recall";
-    recall.textContent = "我想你了";
-    recall.hidden = true;
-    recall.addEventListener("click", onRecall);
-    document.body.appendChild(recall);
-    state.recall = recall;
+    /* 点开后的小面板。 */
+    var panel = document.createElement("div");
+    panel.className = "sk-panel";
+    panel.id = "sk-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "深葵夜");
+    panel.tabIndex = -1;
+    panel.hidden = true;
+    var head = document.createElement("div");
+    head.className = "sk-panel-head";
+    var small = makeFace(true);
+    head.appendChild(small.face);
+    var name = document.createElement("span");
+    name.className = "sk-panel-name";
+    name.textContent = persona().name || "深葵夜";
+    head.appendChild(name);
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "sk-panel-close";
+    close.setAttribute("aria-label", "关闭");
+    close.textContent = "×";
+    close.addEventListener("click", function () { closePanel(true); });
+    head.appendChild(close);
+    panel.appendChild(head);
+    var text = document.createElement("p");
+    text.className = "sk-panel-text";
+    text.setAttribute("aria-live", "polite");
+    panel.appendChild(text);
+    var actions = document.createElement("div");
+    actions.className = "sk-panel-actions";
+    var review = makeButton("sk-act sk-act-primary", "和深葵夜一起复习");
+    review.hidden = !state.bank;
+    review.addEventListener("click", openQuiz);
+    var next = makeButton("sk-act", "换一句");
+    next.addEventListener("click", nextLine);
+    var away = makeButton("sk-act", "先收起");
+    away.addEventListener("click", awayThisVisit);
+    actions.appendChild(review);
+    actions.appendChild(next);
+    actions.appendChild(away);
+    panel.appendChild(actions);
+    document.body.appendChild(panel);
+    state.panel = panel;
+    state.panelImg = small.img;
+    state.panelText = text;
+    state.nextBtn = next;
+    state.reviewBtn = review;
 
     document.addEventListener("keydown", onKey);
-    preload();
-  }
-
-  function consumeReset() {
-    if ((location.search || "").indexOf("shenkuiye=reset") === -1) return;
-    try {
-      localStorage.removeItem(KEY_HIDDEN);
-      localStorage.removeItem(KEY_WELCOME);
-    } catch (err) {
-      /* 清不掉也不影响这一次打开。 */
-    }
-    try {
-      var url = new URL(location.href);
-      url.searchParams.delete("shenkuiye");
-      history.replaceState(null, "", url.pathname + url.search + url.hash);
-    } catch (err2) {
-      /* file:// 下如果改不了地址，欢迎仍会按已清空的记录重来。 */
-    }
+    document.addEventListener("click", onDocumentClick);
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   function start(config) {
@@ -908,18 +995,10 @@
     if (state.root.charAt(state.root.length - 1) !== "/") state.root += "/";
     state.page = config.page || "companion";
     state.lesson = config.lesson || "";
-    consumeReset();
-    buildShell();
     if (state.page === "lesson") mountQuizButton();
-    state.hidden = storageGet(KEY_HIDDEN) === "1";
-    var seen = storageGet(KEY_WELCOME) === dayKey(new Date());
-    if (state.page === "home" && !state.hidden && !seen) {
-      waitOnline(1200).then(openWelcome);
-      return;
-    }
-    if (state.hidden) state.recall.hidden = false;
-    else showDock();
-    loadOnline(4000);
+    buildShell();
+    fillWelcomeCard();
+    if (sessionGet(KEY_AWAY) !== "1") showAvatar();
   }
 
   window.Shenkuiye = {

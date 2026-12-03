@@ -751,6 +751,99 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.82rem;
 }
 
+/*
+  首页的欢迎卡：深葵夜的小头像 + 一句欢迎语 + 两个按钮。
+  .btn 是全站共用的按钮样子：主按钮用玫瑰金实心，次按钮只描边。
+  按钮至少 48px 高，手指好点。
+*/
+.welcome-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 0 2.4rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--sky-raised);
+  border: 1px solid var(--gold-border);
+  border-radius: 16px;
+}
+
+.welcome-card .sk-face {
+  --sk-face: 4.5rem;
+  border: 2px solid var(--gold);
+}
+
+.welcome-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.welcome-name {
+  margin: 0 0 0.25rem;
+  color: var(--gold-strong);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.welcome-text {
+  margin: 0 0 1rem;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 999px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink-on-gold);
+}
+
+.btn-primary:hover {
+  background: var(--gold-strong);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background: var(--gold-wash);
+}
+
+@media (max-width: 520px) {
+  .welcome-card {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .welcome-card .sk-face {
+    --sk-face: 3.6rem;
+  }
+
+  .welcome-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
 /* 页脚。字小、颜色淡，和正文分开。 */
 .site-footer {
   padding: 0 0 2.4rem;

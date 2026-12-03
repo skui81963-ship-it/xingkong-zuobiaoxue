@@ -1,8 +1,9 @@
 /*
   mascot.css
   ----------
-  深葵夜的布局：全屏对话、右侧常驻、复习测验。
-  颜色从 mascot-theme.css 的变量来。
+  深葵夜的布局：右下角圆形小头像、点开的小面板、首页欢迎卡用的圆脸、复习测验的全屏层。
+  颜色从 mascot-theme.css 的变量来，那里再引用 style.css 的站点配色。
+  她不再占一整列：正文在所有宽度都是全宽。
 */
 
 .sk-overlay {
@@ -27,14 +28,14 @@
     radial-gradient(1.2px 1.2px at 72% 12%, rgba(243, 215, 161, 0.7), transparent),
     radial-gradient(1px 1px at 84% 46%, rgba(255, 255, 255, 0.45), transparent),
     radial-gradient(1.3px 1.3px at 30% 70%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(40, 56, 110, 0.45), transparent),
+    radial-gradient(ellipse 80% 50% at 50% 100%, var(--sk-glow), transparent),
     var(--sk-bg);
 }
 
 .sk-overlay[hidden],
-.sk-dock[hidden],
-.sk-recall[hidden],
-.sk-bubble[hidden],
+.sk-avatar[hidden],
+.sk-panel[hidden],
+.sk-act[hidden],
 .sk-hint[hidden],
 .sk-resume[hidden] {
   display: none !important;
@@ -56,7 +57,7 @@ body.sk-lock {
   font: inherit;
   font-size: 0.92rem;
   color: var(--sk-gold-strong);
-  background: rgba(8, 12, 24, 0.55);
+  background: var(--sk-skip-bg);
   border: 1px solid var(--sk-line);
   border-radius: 999px;
   padding: 0.35rem 0.85rem;
@@ -200,86 +201,10 @@ body.sk-lock {
   color: var(--sk-gold-strong);
 }
 
-.sk-dock {
-  position: fixed;
-  right: 0.4rem;
-  bottom: 0.4rem;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.3rem;
-  width: var(--sk-side-w);
-  max-width: var(--sk-side-w);
-  font-family: var(--sk-font);
-  pointer-events: none;
-}
-
-.sk-bubble,
-.sk-mini,
-.sk-hide {
-  pointer-events: auto;
-}
-
-.sk-bubble {
-  padding: 0.45rem 0.5rem;
-  background: var(--sk-panel);
-  color: var(--sk-ink);
-  border: 1px solid var(--sk-line);
-  border-radius: 0.5rem 0.5rem 0.15rem 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.45;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-}
-
-.sk-mini {
-  width: 100%;
-  height: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  line-height: 0;
-}
-
-.sk-mini img {
-  width: 100%;
-  height: auto;
-  max-height: min(52vh, 440px);
-  object-fit: contain;
-  object-position: bottom center;
-  display: block;
-  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45));
-}
-
-.sk-hide,
-.sk-recall,
 .sk-resume,
 .sk-review-btn {
   font: inherit;
   cursor: pointer;
-}
-
-.sk-hide,
-.sk-recall {
-  color: var(--sk-gold-strong);
-  background: rgba(8, 12, 24, 0.82);
-  border: 1px solid var(--sk-line);
-  border-radius: 999px;
-  padding: 0.28rem 0.4rem;
-  font-size: 0.82rem;
-}
-
-.sk-hide {
-  width: 100%;
-}
-
-.sk-recall {
-  position: fixed;
-  right: 0.7rem;
-  bottom: 0.7rem;
-  z-index: 40;
-  font-family: var(--sk-font);
 }
 
 .sk-resume {
@@ -315,24 +240,7 @@ body.sk-lock {
   scroll-margin-top: 1rem;
 }
 
-/*
-  右侧留出一条和全身立绘同宽的空档，正文栏不再伸到她身上。
-  宽屏时本来就有空白，不必再把正文挤窄。
-*/
-@media (max-width: 1100px) {
-  body.sk-has-dock .wrap {
-    width: min(46rem, calc(100% - var(--sk-side-w) - 1.6rem));
-    margin-left: max(0.75rem, calc((100% - 46rem - var(--sk-side-w)) / 2));
-    margin-right: calc(var(--sk-side-w) + 0.55rem);
-  }
-}
-
-@media (min-width: 1100px) {
-  :root {
-    --sk-side-w: 9.5rem;
-  }
-}
-
+/* 复习测验的全屏层在窄屏上改成上下排：立绘在上，对话框在下。 */
 @media (max-width: 860px) {
   .sk-stage {
     grid-template-columns: minmax(0, 1fr);
@@ -375,7 +283,200 @@ body.sk-lock {
 
 @media (prefers-reduced-motion: reduce) {
   .sk-sprite,
-  .sk-mini img {
+  .sk-avatar {
     transition: none;
   }
+}
+
+/* ---------- 圆形脸：把现有的全身立绘裁成头像，不另存图片 ---------- */
+
+.sk-face {
+  --sk-face: var(--sk-avatar-size);
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--sk-face);
+  height: var(--sk-face);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sk-panel-solid);
+}
+
+.sk-face img {
+  position: absolute;
+  left: -63%;
+  top: -8%;
+  width: 225%;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+
+.sk-face-sm {
+  --sk-face: 2.4rem;
+}
+
+/* ---------- 右下角小头像 ---------- */
+
+.sk-avatar {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: var(--sk-avatar-size);
+  height: var(--sk-avatar-size);
+  padding: 0;
+  border: 2px solid var(--sk-gold);
+  border-radius: 50%;
+  background: var(--sk-panel-solid);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.sk-avatar .sk-face {
+  width: 100%;
+  height: 100%;
+}
+
+.sk-avatar:hover {
+  border-color: var(--sk-gold-strong);
+}
+
+/* 读者正在滚动页面时，小头像淡下去，不挡着读；停下来就回来。 */
+.sk-avatar.sk-quiet {
+  opacity: 0.35;
+}
+
+/* 提示点：只在没点开过之前出现，不闪烁。 */
+.sk-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--sk-warn);
+  border: 2px solid var(--sk-panel-solid);
+  display: none;
+}
+
+.sk-avatar.sk-unseen .sk-dot {
+  display: block;
+}
+
+/* 页尾多留一块空，最后一段字不会被小头像压住。 */
+body.sk-has-avatar .site-footer {
+  padding-bottom: calc(2.4rem + var(--sk-avatar-size));
+}
+
+/* ---------- 点开后的小面板 ---------- */
+
+.sk-panel {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(0.75rem + var(--sk-avatar-size) + 0.6rem + env(safe-area-inset-bottom, 0px));
+  z-index: 41;
+  width: min(21rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - var(--sk-avatar-size) - 2.5rem);
+  overflow: auto;
+  padding: 0.7rem 0.9rem 0.9rem;
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  background: var(--sk-panel);
+  border: 1px solid var(--sk-line);
+  border-radius: 0.9rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.sk-panel:focus {
+  outline: none;
+}
+
+.sk-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sk-panel-name {
+  flex: 1 1 auto;
+  color: var(--sk-gold-strong);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.sk-panel-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -0.3rem -0.5rem -0.3rem 0;
+  padding: 0;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--sk-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sk-panel-close:hover {
+  color: var(--sk-ink);
+}
+
+.sk-panel-text {
+  margin: 0.5rem 0 0.8rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.sk-panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sk-act {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--sk-ink);
+  background: transparent;
+  border: 1px solid var(--sk-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sk-act:hover {
+  border-color: var(--sk-gold-strong);
+}
+
+.sk-act-primary {
+  color: var(--sk-name-ink);
+  background: var(--sk-gold);
+  border-color: var(--sk-gold);
+  font-weight: 650;
+}
+
+.sk-avatar:focus-visible,
+.sk-panel-close:focus-visible,
+.sk-act:focus-visible,
+.sk-skip:focus-visible,
+.sk-resume:focus-visible {
+  outline: 2px solid var(--sk-gold-strong);
+  outline-offset: 3px;
+}
+
+/* 复习测验里的小按钮也达到 44px。 */
+.sk-skip {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.sk-resume,
+.sk-review-btn {
+  min-height: 44px;
 }

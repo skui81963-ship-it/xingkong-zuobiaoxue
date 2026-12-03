@@ -2,26 +2,28 @@
   mascot-theme.css
   ----------------
   深葵夜的颜色和尺寸。只放变量。
-  换一套外观时，优先改这一份，不必动 mascot.css 的布局。
+  颜色不再自己定义，全部引用 style.css 里「暮光玫瑰金」的名字（--sky、--ink、--gold 等）。
+  所以以后换站点配色，只改 style.css 的 :root，这里会跟着变。
+  这份文件必须放在 style.css 之后引入。
   变量都以 --sk- 开头，避免和页面原有的变量撞名。
 */
 
 :root {
-  --sk-bg: #070b16;
-  --sk-panel: rgba(14, 20, 38, 0.94);
-  --sk-panel-solid: #12182c;
-  --sk-ink: #f4f0e6;
-  --sk-muted: #c9c2b3;
-  --sk-gold: #e6c27a;
-  --sk-gold-strong: #f3d7a1;
-  --sk-name-ink: #241c0e;
-  --sk-line: rgba(230, 194, 122, 0.55);
-  --sk-line-soft: rgba(244, 240, 230, 0.16);
-  --sk-ok: #8fd0c6;
-  --sk-warn: #e7b3bc;
-  --sk-font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC",
-    "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", "Heiti SC",
-    sans-serif;
-  --sk-side-w: 7.6rem;
+  --sk-bg: var(--sky);
+  --sk-panel: var(--sky-raised);
+  --sk-panel-solid: var(--sky-raised);
+  --sk-ink: var(--ink);
+  --sk-muted: var(--muted);
+  --sk-gold: var(--gold);
+  --sk-gold-strong: var(--gold-strong);
+  --sk-name-ink: var(--ink-on-gold);
+  --sk-line: var(--gold-border);
+  --sk-line-soft: var(--line);
+  --sk-ok: var(--teal);
+  --sk-warn: var(--rose);
+  --sk-glow: var(--zenith-glow);
+  --sk-skip-bg: var(--panel-inset);
+  --sk-font: var(--font);
   --sk-radius: 0.55rem;
+  --sk-avatar-size: 52px;
 }
