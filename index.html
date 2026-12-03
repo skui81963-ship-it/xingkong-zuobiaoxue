@@ -39,11 +39,10 @@
     -->
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="stylesheet" href="mascot/mascot-theme.css">
     <link rel="stylesheet" href="mascot/mascot.css">
     <!--
-      标签页上的小星星。svg 给现代浏览器，ico 给还会自动来要 favicon.ico 的浏览器。
+      标签页上的小星星（svg）。
     -->
   </head>
 
@@ -80,6 +79,22 @@
     <main class="wrap toc-section" id="main">
       <!-- main 是这一页唯一的主要内容。id 要和上面 skip-link 的 #main 对应。 -->
 
+      <!--
+        欢迎卡：深葵夜的小头像 + 一句欢迎语 + 两个按钮。
+        整块是写死在 HTML 里的；没有 JavaScript 时，也能看到卡片和按钮。
+        mascot.js 会把欢迎语换成按时段挑的那一句，表情图也换成对应的那张。
+      -->
+      <section class="welcome-card" aria-label="深葵夜的欢迎" data-sk-welcome>
+        <span class="sk-face"><img src="mascot/img/normal.webp" alt="" width="540" height="960" data-sk-welcome-img></span>
+        <div class="welcome-body">
+          <p class="welcome-name">深葵夜</p>
+          <p class="welcome-text" data-sk-welcome-text>观星者，你来了。</p>
+          <p class="welcome-actions">
+            <a class="btn btn-primary" href="lesson-01.html">开始第一课</a>
+            <a class="btn btn-secondary" href="stargazing.html">去虚拟观星</a>
+          </p>
+        </div>
+      </section>
       <h2>课程目录</h2>
       <p class="section-lead">六课、虚拟观星、实用星座模拟和三份附录都可以读。建议按顺序来：先把天球和两种坐标认熟，再算时间和升落，用计算器核对，用虚拟观星看这些坐标怎么动，用实用星座模拟认全天的星座。</p>
 
@@ -203,7 +218,7 @@
       </div>
     </footer>
     <!--
-      深葵夜。首页每天第一次打开，先播一段全屏问候，再缩到右侧。
+      深葵夜。右下角的小头像，点开是小面板；首页另有一张欢迎卡。
       台词、事件和图片都在 mascot/ 文件夹里。
     -->
     <script src="mascot/mascot-persona.js"></script>
