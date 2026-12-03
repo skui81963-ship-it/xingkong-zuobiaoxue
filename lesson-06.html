@@ -119,6 +119,85 @@
         <p>升落时刻是几何高度 0° 的钟点，按你填的那一个当地日期。拱极星和不升的星不会假装有一个升起时间。和今晚的精密星历比，还差岁差和大气折射，通常是零点几度，见附录。</p>
       </section>
 
+      <section class="note" id="worked">
+        <h2>例题</h2>
+        <p>下面两道把整条链路走完。例 1 和第四课是同一时刻，只把星星换成天狼。例 2 换到南半球。点「点击查看解答」看步骤。</p>
+        <ol class="worked">
+          <li>
+            <p><strong>例 1。</strong>把计算器设成北京（北纬 40°、东经 116.4°、东八区）、2026-03-20 20:00、天狼（赤经 101.287°，赤纬 −16.716°）。写出世界时、儒略日、恒星时、时角、高度和方位。并和默认的织女比一比。</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>世界时 = 20:00 − 8 小时 = 12:00 UT，日期仍是 3 月 20 日。</li>
+                <li>这一刻是世界时正午，JD = 2461120.00000。D = JD − 2451545 = 9575。T = 9575 / 36525 = 0.262149。</li>
+                <li>GMST = 358.0342° = 23 时 52 分 08 秒。和第四课织女那道是同一时刻，多项式不用重算。</li>
+                <li>LST = 358.0342° + 116.4° = 474.4342°。减去 360° 得 114.4342° = 7 时 37 分 44 秒。</li>
+                <li>时角 H = 114.4342° − 101.287° = 13.147°。正数，在子午圈西边一点点。</li>
+                <li>sin h = sin 40° sin(−16.716°) + cos 40° cos(−16.716°) cos 13.147° = 0.52956。h = arcsin(0.52956) = 31.98°。</li>
+                <li>sin A = −0.2568，cos A = −0.9665。A = atan2(−0.2568, −0.9665) = 194.88°，正南略偏西。</li>
+                <li>同一时刻的织女在地平线以下：高度约 −10.00°，方位约 11.98°。计算器里把星星从织女改成天狼，就应看到天狼这组正的高度。</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <p><strong>例 2。</strong>悉尼：南纬 33.87°、东经 151.21°、时区 +10，当地 2026-01-15 21:00，看天狼（赤经 101.287°，赤纬 −16.716°）。南纬要带负号。求高度角和方位角。</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>世界时 = 21:00 − 10 小时 = 11:00 UT，日期仍是 2026-01-15。</li>
+                <li>1 月改成上一年的 13 月：Y = 2025，M = 13，日 = 15 + 11/24 = 15.458333。A = 20，B = −13。</li>
+                <li>JD = floor(365.25 × 6741) + floor(30.6001 × 14) + 15.458333 − 13 − 1524.5 = 2462150 + 428 + 15.458333 − 1537.5 = 2461055.95833。</li>
+                <li>D = 9510.95833，T = 0.260396。GMST ≈ 280.46061837 + 360.98564736629 × 9510.95833 = 3433599.912°。去掉整圈：3433599.912 − 9537 × 360 = 279.912°。</li>
+                <li>LST = 279.912° + 151.21° = 431.122°，再减 360° 得 71.122° = 4 时 44 分 29 秒。</li>
+                <li>时角 H = 71.122° − 101.287° = −30.165°。还在子午圈东边。</li>
+                <li>sin h = sin(−33.87°) sin(−16.716°) + cos(−33.87°) cos(−16.716°) cos(−30.165°) = 0.1603 + 0.6875 = 0.8478。更细一点是 0.84783，h = arcsin(0.84783) = 57.98°。</li>
+                <li>sin A = 0.9076，cos A = 0.4199。A = atan2(0.9076, 0.4199) = 65.17°，东北。南纬没有把方位的量法改掉：仍是从正北向东量。</li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <section class="note" id="practice">
+        <h2>虚拟实践</h2>
+        <p>虚拟观星和这一课的计算器是同一套公式。读完再填回来，相差在 ±2° 以内就算对。数字只留在这台浏览器里。</p>
+        <ol class="practice-list">
+          <li class="practice-task">
+            <p class="practice-kicker">练习 1</p>
+            <p>打开和计算器默认值相同的时刻：北京 2026-03-20 20:00。织女在地平线以下，点不到。读右侧面板「织女此刻」的高度角和方位角。地平线以下写成负数。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T20:00&amp;star=vega">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l6a" data-star="vega" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off" placeholder="-10">
+              </label>
+              <label>方位角（度）
+                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">这就是第四课、第五课的默认例题。高度大约 −10°，要填负号。方位大约 12°，在正北附近，不是 180°。面板上的「织女此刻」就是这两个数。</p>
+            </form>
+          </li>
+          <li class="practice-task is-challenge">
+            <p class="practice-kicker">小挑战</p>
+            <p>到悉尼（南纬 33.87°、东经 151.21°、时区 +10）2026-01-15 21:00，找到天狼星，读出高度角和方位角。南半球的高度可以比北京高很多。</p>
+            <p><a class="practice-go" href="stargazing.html?city=sydney&amp;time=2026-01-15T21:00&amp;star=sirius&amp;zoom=1.4">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l6b" data-star="sirius" data-year="2026" data-month="1" data-day="15" data-hour="21" data-minute="0" data-lat="-33.87" data-lon="151.21" data-tz="10" data-ask="alt az" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <label>方位角（度）
+                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">南纬大约 34°，天狼赤纬 −16.7°，在这里可以升到七十多度。1 月 15 日 21:00 它还在东北方：高度大约六十度上下，方位小于 90°。时区是 +10，按钮已经设好，不要把它当成东八区。</p>
+            </form>
+          </li>
+        </ol>
+        <p class="calc-note">没有 JavaScript 时，「去虚拟观星」仍然能打开预设好的星空，只是这一页不能自动核对。</p>
+      </section>
+
       <section class="note">
         <h2>有趣的事实</h2>
         <ul>
@@ -181,6 +260,7 @@
     </footer>
     <!-- 普通脚本，不用 type="module"，双击 html 也能跑。 -->
     <script src="calculator.js"></script>
+    <script src="practice.js"></script>
     <script src="mascot/mascot-persona.js"></script>
     <script src="mascot/mascot-events.js"></script>
     <script src="mascot/quizzes/lesson-06.js"></script>

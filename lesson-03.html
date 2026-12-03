@@ -98,6 +98,72 @@
         </div>
       </section>
 
+      <section class="note" id="worked">
+        <h2>例题</h2>
+        <p>下面两道由易到难。先盖住解答自己做，再点「点击查看解答」。</p>
+        <ol class="worked">
+          <li>
+            <p><strong>例 1。</strong>天狼星（α CMa）的 J2000 赤经是 6 时 45 分 8.917 秒，赤纬是 −16° 42′ 58.02″。把它写成小时的小数，以及度。</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>分、秒先收成小时：45 分 = 45/60 = 0.75 时；8.917 秒 = 8.917/3600 = 0.002477 时。</li>
+                <li>赤经 = 6 + 0.75 + 0.002477 = 6.752477 时。</li>
+                <li>换成度：6.752477 × 15 = 101.2872°。1 时 = 15°。</li>
+                <li>赤纬在天赤道以南，取负号：16 + 42/60 + 58.02/3600 = 16 + 0.7 + 0.016117 = 16.7161。所以赤纬 = −16.7161°。</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <p><strong>例 2。</strong>北极星的 J2000 赤经是 2 时 31 分 49.095 秒，赤纬是 +89° 15′ 50.79″。换成度以后，它离北天极多少度？在北纬 40°，不看具体钟点，它的高度角大概在哪个范围里摆动？</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>赤经：31/60 = 0.516667 时，49.095/3600 = 0.013638 时。合计 2 + 0.516667 + 0.013638 = 2.530305 时。乘 15 得 37.9546°。</li>
+                <li>赤纬：15/60 = 0.25，50.79/3600 = 0.014108。合计 +89.2641°。</li>
+                <li>北天极的赤纬是 +90°。北极星离它 90° − 89.2641° = 0.7359°，大约 0.74°。</li>
+                <li>北纬 40° 时，北天极的地平高度是 40°。北极星绕着天极画一个半径约 0.74° 的小圈，高度就在 40° − 0.74° 和 40° + 0.74° 之间，大约 39.3° 到 40.7°。</li>
+                <li>赤经虽然有 2.53 时，但星星离天极太近，这点赤经只让它在小圈上换位置，不会把它送到南天。赤纬决定它离天极有多远。</li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <section class="note" id="practice">
+        <h2>虚拟实践</h2>
+        <p>赤纬写在星表里，不跟钟点走；你在虚拟观星里读到的高度会走。相差在 ±2° 以内就算对。数字只留在这台浏览器里。</p>
+        <ol class="practice-list">
+          <li class="practice-task">
+            <p class="practice-kicker">练习 1</p>
+            <p>在北京 2026-03-20 20:00 找到天狼星，读出高度角。天狼赤纬大约 −16.7°。先在纸上估一下：北纬 40° 时，它的中天高度大约是 90° − 40° + (−16.7°) ≈ 33°。这一刻它接近中天。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T20:00&amp;star=sirius&amp;zoom=1.5">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l3a" data-star="sirius" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">中天高度大约是 90° − 纬度 + 赤纬。天狼赤纬大约 −17°，北京北纬 40°，上限大约 33°。20:00 它还略偏西，高度比这个上限再低大约 1°，仍是三十度上下。</p>
+            </form>
+          </li>
+          <li class="practice-task is-challenge">
+            <p class="practice-kicker">小挑战</p>
+            <p>地点不变，只把时间改成同一天 22:00，再读天狼的高度角。它的赤经、赤纬一个数都没变。高度变了没有？</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T22:00&amp;star=sirius&amp;zoom=1.5">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l3b" data-star="sirius" data-year="2026" data-month="3" data-day="20" data-hour="22" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">赤道坐标不跟钟走，地平高度会走。22:00 天狼已经过了中天，往西南落，高度应明显低于 20:00 的三十多度，掉到二十度出头。</p>
+            </form>
+          </li>
+        </ol>
+        <p class="calc-note">没有 JavaScript 时，「去虚拟观星」仍然能打开预设好的星空，只是这一页不能自动核对。</p>
+      </section>
+
       <section class="note">
         <h2>有趣的事实</h2>
         <ul>
@@ -158,6 +224,8 @@
         <p>地址有了。下一课把钟点换成「此刻哪一条赤经正经过子午圈」。</p>
       </div>
     </footer>
+    <script src="calculator.js"></script>
+    <script src="practice.js"></script>
     <script src="mascot/mascot-persona.js"></script>
     <script src="mascot/mascot-events.js"></script>
     <script src="mascot/quizzes/lesson-03.js"></script>

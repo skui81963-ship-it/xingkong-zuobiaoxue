@@ -85,6 +85,76 @@
         </div>
       </section>
 
+      <section class="note" id="worked">
+        <h2>例题</h2>
+        <p>下面两道由易到难。例 1 把格林尼治恒星时当作已知。例 2 才从日期算起。点「点击查看解答」看步骤。</p>
+        <ol class="worked">
+          <li>
+            <p><strong>例 1。</strong>已知某一刻格林尼治平恒星时 GMST = 100.00°，观测者在东经 116.40°。天狼的赤经取 101.287°。求地方恒星时（度和时分秒），以及天狼的时角。它在子午圈东边还是西边？</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>地方恒星时 LST = GMST + 经度 = 100.00° + 116.40° = 216.40°。没有超过 360°，不用再减。</li>
+                <li>换成钟面：216.40 / 15 = 14.42667 时。0.42667 × 60 = 25.600 分，其中 0.600 分 × 60 = 36 秒。所以是 14 时 25 分 36 秒。</li>
+                <li>时角 H = LST − 赤经 = 216.40° − 101.287° = 115.113°。</li>
+                <li>115.113 / 15 ≈ 7.674 时，大约 7 时 40 分。H 为正，天狼已经在子午圈西边。</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <p><strong>例 2。</strong>北京，东经 116.4°，东八区，当地时间 2027-01-01 21:00。求这一刻的儒略日、格林尼治平恒星时、地方恒星时，以及天狼（赤经 101.287°）的时角。1 月在儒略日公式里要改写成上一年的 13 月。</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>世界时 = 21:00 − 8 小时 = 当日 13:00 UT。日期不用借位，仍是 2027-01-01。</li>
+                <li>1 月改成上一年的 13 月：Y = 2026，M = 13，日带小数 = 1 + 13/24 = 1.541667。</li>
+                <li>A = floor(2026/100) = 20。B = 2 − 20 + floor(20/4) = −13。</li>
+                <li>JD = floor(365.25 × (2026 + 4716)) + floor(30.6001 × 14) + 1.541667 + (−13) − 1524.5 = 2462515 + 428 + 1.541667 − 13 − 1524.5 = 2461407.04167。</li>
+                <li>D = 2461407.04167 − 2451545 = 9862.04167。T = 9862.04167 / 36525 = 0.270008。</li>
+                <li>GMST 的大项：280.46061837 + 360.98564736629 × 9862.04167 = 3560335.956°。T² 项只有大约 0.00003°，可以先不写进手算。</li>
+                <li>去掉整圈：3560335.956 − 9889 × 360 = 3560335.956 − 3560040 = 295.956°。GMST = 295.956° = 19 时 43 分 49 秒。</li>
+                <li>LST = 295.956° + 116.4° = 412.356°。再减 360°，得 52.356° = 3 时 29 分 25 秒。</li>
+                <li>时角 H = 52.356° − 101.287° = −48.931°。负数，天狼还在子午圈东边。下一课再用这个时角算高度和方位。</li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <section class="note" id="practice">
+        <h2>虚拟实践</h2>
+        <p>虚拟观星左上角写着地方恒星时，格式是时:分:秒。填回来时要换成度（1 时 = 15°）。相差在 ±2° 以内就算对。数字只留在这台浏览器里。</p>
+        <ol class="practice-list">
+          <li class="practice-task">
+            <p class="practice-kicker">练习 1</p>
+            <p>在北京 2026-03-20 20:00，读出地方恒星时，换成度再填上。这一刻就是课文里织女那道例题，恒星时应在 7 时 30 分多。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T20:00&amp;star=sirius&amp;zoom=1.4">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l4a" data-star="sirius" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="lst" data-tol="2">
+              <label>地方恒星时（度）
+                <input name="lst" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">左上角是时:分:秒，不是度。1 时 = 15°。7 时是 105°，37 分大约再加 9°，结果应在 114° 附近。不要把 7.6 小时直接填进来。</p>
+            </form>
+          </li>
+          <li class="practice-task is-challenge">
+            <p class="practice-kicker">小挑战</p>
+            <p>钟面仍是 2026-03-20 20:00，城市改成乌鲁木齐（东经 87.6°，时区仍是东八区）。再读地方恒星时，换成度。它应比北京少一个经度差。</p>
+            <p><a class="practice-go" href="stargazing.html?city=wulumuqi&amp;time=2026-03-20T20:00&amp;star=sirius&amp;zoom=1.4">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l4b" data-star="sirius" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="43.8" data-lon="87.6" data-tz="8" data-ask="lst" data-tol="2">
+              <label>地方恒星时（度）
+                <input name="lst" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">两地钟点相同，格林尼治恒星时就相同，地方恒星时只差经度。116.4° − 87.6° = 28.8°。把上一题的结果减去 28.8°。</p>
+            </form>
+          </li>
+        </ol>
+        <p class="calc-note">没有 JavaScript 时，「去虚拟观星」仍然能打开预设好的星空，只是这一页不能自动核对。</p>
+      </section>
+
       <section class="note">
         <h2>有趣的事实</h2>
         <ul>
@@ -145,6 +215,8 @@
         <p>时角有了。下一课把它和纬度、赤纬合成你抬头时的高度和方位。</p>
       </div>
     </footer>
+    <script src="calculator.js"></script>
+    <script src="practice.js"></script>
     <script src="mascot/mascot-persona.js"></script>
     <script src="mascot/mascot-events.js"></script>
     <script src="mascot/quizzes/lesson-04.js"></script>

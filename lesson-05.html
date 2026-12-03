@@ -102,6 +102,78 @@
         </div>
       </section>
 
+      <section class="note" id="worked">
+        <h2>例题</h2>
+        <p>下面两道由易到难。例 1 只用上中天。例 2 把第四课例 2 的时角代进高度和方位公式。点「点击查看解答」看步骤。</p>
+        <ol class="worked">
+          <li>
+            <p><strong>例 1。</strong>上海附近，北纬 φ = 31.2°。织女赤纬 δ = +38.78°。求它上中天（时角 H = 0）时的高度角和方位角。</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>赤纬大于纬度，上中天在天顶以北。天顶距 = 38.78° − 31.2° = 7.58°。</li>
+                <li>高度 = 90° − 7.58° = 82.42°。方位 = 0°，正北。星星从天顶北侧过子午圈，所以不是正南。</li>
+                <li>用高度公式核对。H = 0 时 cos H = 1。sin h = sin 31.2° sin 38.78° + cos 31.2° cos 38.78° = 0.99125。h = arcsin(0.99125) = 82.42°。和上面的快捷算法一致。</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <p><strong>例 2。</strong>接第四课例 2：北京 φ = 40°，2027-01-01 21:00，天狼 δ = −16.716°，时角 H = −48.931°。求高度角和方位角。</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>先算出要用的三角函数：sin 40° = 0.6428，cos 40° = 0.7660，sin(−16.716°) = −0.2876，cos(−16.716°) = 0.9577，cos(−48.931°) = 0.6570，sin(−48.931°) = −0.7539。</li>
+                <li>sin h = 0.6428 × (−0.2876) + 0.7660 × 0.9577 × 0.6570 = −0.1849 + 0.4820 = 0.2971。</li>
+                <li>h = arcsin(0.2971) = 17.28°。高度为正，在地平线以上。cos h = 0.9548。</li>
+                <li>sin A = −sin H · cos δ / cos h = −(−0.7539) × 0.9577 / 0.9548 = 0.7562。</li>
+                <li>cos A = (sin δ − sin h · sin φ) / (cos h · cos φ) = (−0.2876 − 0.2971 × 0.6428) / (0.9548 × 0.7660) = −0.6543。</li>
+                <li>A = atan2(0.7562, −0.6543) = 130.87°。在 90° 和 180° 之间，是东南。H 为负，也说明还在东边。末位和虚拟观星差 0.01° 以内，是四舍五入。</li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <section class="note" id="practice">
+        <h2>虚拟实践</h2>
+        <p>把算出来的高度、方位和虚拟观星对一下。点星星后读左上角。相差在 ±2° 以内就算对。数字只留在这台浏览器里。</p>
+        <ol class="practice-list">
+          <li class="practice-task">
+            <p class="practice-kicker">练习 1</p>
+            <p>在北京 2026-03-20 20:00 找到天狼星，读出高度角和方位角。课文里这一刻大约是高度 +32°、方位 195°，正南略偏西。去页面上核对。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-03-20T20:00&amp;star=sirius&amp;zoom=1.5">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l5a" data-star="sirius" data-year="2026" data-month="3" data-day="20" data-hour="20" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <label>方位角（度）
+                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">这一刻天狼在正南附近。高度大约三十多度，方位大约 195°。不要填成织女那个负的高度。</p>
+            </form>
+          </li>
+          <li class="practice-task is-challenge">
+            <p class="practice-kicker">小挑战</p>
+            <p>在北京 2026-08-15 21:30 找到天津四（天鹅座，夏季大三角里最靠北的那颗），读出高度角和方位角。它不在正南，方位要同时看正弦和余弦，才不会差 180°。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2026-08-15T21:30&amp;star=deneb&amp;zoom=1.4">去虚拟观星</a></p>
+            <form class="practice-form" action="#" data-practice="l5b" data-star="deneb" data-year="2026" data-month="8" data-day="15" data-hour="21" data-minute="30" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <label>方位角（度）
+                <input name="az" type="number" step="any" inputmode="decimal" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">天津四赤纬大约 +45°，可以升得很高。这一刻时角为负，还在东边：方位应在 0° 到 90° 之间（东北），高度大约七十度，不是正南的 180°。</p>
+            </form>
+          </li>
+        </ol>
+        <p class="calc-note">没有 JavaScript 时，「去虚拟观星」仍然能打开预设好的星空，只是这一页不能自动核对。</p>
+      </section>
+
       <section class="note">
         <h2>有趣的事实</h2>
         <ul>
@@ -162,6 +234,8 @@
         <p>公式齐了。下一课换成你自己的时间、城市和星星。</p>
       </div>
     </footer>
+    <script src="calculator.js"></script>
+    <script src="practice.js"></script>
     <script src="mascot/mascot-persona.js"></script>
     <script src="mascot/mascot-events.js"></script>
     <script src="mascot/quizzes/lesson-05.js"></script>
