@@ -204,6 +204,74 @@
         <p>到这里，模型就齐了：你自己带来天顶、天底和地平圈；地球自转带来天极和天赤道；地球公转带来黄道和春分点。下一课再把「高度」和「方位」配成一套可以直接读数的地平坐标。</p>
       </section>
 
+      <!--
+        例题的解答用 details。summary 始终看得见，键盘聚焦后按回车或空格展开。
+        虚拟实践的核对在 practice.js，和虚拟观星用同一套公式。
+      -->
+      <section class="note" id="worked">
+        <h2>例题</h2>
+        <p>下面两道由易到难。先盖住解答自己做，再点「点击查看解答」。</p>
+        <ol class="worked">
+          <li>
+            <p><strong>例 1。</strong>哈尔滨大约在北纬 46°。北天极在天空的哪一边，高度是多少？天赤道在正南方向的高度是多少？南天极又在哪里？</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>北半球的北天极在正北。它的地平高度等于纬度，所以是 46°。</li>
+                <li>天赤道经过正东和正西，和北天极处处差 90°。在子午圈的正南一侧，它的高度是 90° − 46° = 44°。</li>
+                <li>南天极在正南，高度是 −46°，在地平线以下，看不见。</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <p><strong>例 2。</strong>一个人站在南纬 34°（悉尼附近）。南天极和北天极各在什么方位、高度多少？天赤道在正北升到多高？这里能不能靠北极星估计纬度？</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>南半球要看南天极。它在正南，地平高度等于南纬，是 34°。</li>
+                <li>北天极在对面，也就是正北，高度是 −34°，在地平线以下。</li>
+                <li>天赤道仍然经过正东和正西。它离南天极 90°，所以在正北方向升到 90° − 34° = 56°。</li>
+                <li>北极星离北天极大约 0.7°，跟着北天极留在地平线以下大约 33°。悉尼看不见它，不能用它估纬度。这里和纬度相等的，是南天极的高度。</li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <section class="note" id="practice">
+        <h2>虚拟实践</h2>
+        <p>到虚拟观星里读数，再填回来。和公式相差在 ±2° 以内就算对。数字只留在这台浏览器里，不会送到服务器。</p>
+        <ol class="practice-list">
+          <li class="practice-task">
+            <p class="practice-kicker">练习 1</p>
+            <p>在北京（北纬 40°、东经 116.4°、东八区）2027-01-15 21:00，找到北极星，读出它的高度角。它应该离北纬的度数很近。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2027-01-15T21:00&amp;star=polaris&amp;zoom=1.8">去虚拟观星</a></p>
+            <form class="practice-form" action="#" novalidate data-practice="l1a" data-star="polaris" data-year="2027" data-month="1" data-day="15" data-hour="21" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">北天极的高度等于纬度。这一页的北京是北纬 40°。北极星离天极不到 1°，所以高度应非常接近 40°。</p>
+            </form>
+          </li>
+          <li class="practice-task is-challenge">
+            <p class="practice-kicker">小挑战</p>
+            <p>同一天、同一钟点，把城市改成广州（大约北纬 23.1°），再读北极星的高度角。和北京那一题比一比，高度差应接近纬度差。</p>
+            <p><a class="practice-go" href="stargazing.html?city=guangzhou&amp;time=2027-01-15T21:00&amp;star=polaris&amp;zoom=1.8">去虚拟观星</a></p>
+            <form class="practice-form" action="#" novalidate data-practice="l1b" data-star="polaris" data-year="2027" data-month="1" data-day="15" data-hour="21" data-minute="0" data-lat="23.1" data-lon="113.3" data-tz="8" data-ask="alt" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">广州大约北纬 23°。换城市以后，北天极的高度应跟着纬度一起降下来，不会还停在 40°。</p>
+            </form>
+          </li>
+        </ol>
+        <p class="calc-note">没有 JavaScript 时，「去虚拟观星」仍然能打开预设好的星空，只是这一页不能自动核对。</p>
+      </section>
+
       <section class="note">
         <h2>有趣的事实</h2>
         <ul>
@@ -278,6 +346,8 @@
       src 仍是相对路径。没有 defer 也没有 type="module"，双击文件就能运行。
     -->
     <script src="diagram.js"></script>
+    <script src="calculator.js"></script>
+    <script src="practice.js"></script>
     <script src="mascot/mascot-persona.js"></script>
     <script src="mascot/mascot-events.js"></script>
     <script src="mascot/quizzes/lesson-01.js"></script>

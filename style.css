@@ -705,6 +705,177 @@ input[type="range"]::-moz-range-thumb {
   margin: 0.4rem 0 0.25rem;
 }
 
+/*
+  例题和虚拟实践。颜色只用 :root 里的变量
+  （--gold-border、--gold-wash、--panel-inset、--ink-on-gold、--gold-border-strong），
+  换主题时跟着走。解答用 details：summary 可以用键盘聚焦，回车或空格展开。
+*/
+.worked {
+  margin-top: 0.4rem;
+  padding-left: 1.3rem;
+}
+
+.worked > li + li {
+  margin-top: 1.15rem;
+}
+
+.worked-answer {
+  overflow-wrap: break-word;
+}
+
+.worked-answer summary {
+  display: inline-block;
+  margin-top: 0.15rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--gold-border);
+  border-radius: 999px;
+  background: var(--gold-wash);
+}
+
+.worked-answer ol,
+.worked-answer ul {
+  margin: 0.45rem 0 0.2rem;
+  padding-left: 1.25rem;
+}
+
+.worked-answer li + li {
+  margin-top: 0.35rem;
+}
+
+.practice-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.practice-task {
+  margin: 0 0 0.9rem;
+  padding: 0.85rem 0.95rem 0.95rem;
+  background: var(--panel-inset);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-wrap: break-word;
+}
+
+.practice-task.is-challenge {
+  border-color: var(--gold-border);
+}
+
+.practice-kicker {
+  display: inline-block;
+  margin: 0 0 0.25rem;
+  color: var(--gold);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+}
+
+.practice-task p {
+  margin: 0.45rem 0;
+}
+
+.practice-go {
+  display: inline-block;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink-on-gold);
+  text-decoration: none;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.practice-go:hover {
+  background: var(--gold-strong);
+  color: var(--ink-on-gold);
+}
+
+.practice-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+  align-items: flex-end;
+  margin-top: 0.35rem;
+}
+
+.practice-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1 1 8.2rem;
+  min-width: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.practice-form button {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sky-raised);
+  color: var(--gold-strong);
+  font: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.practice-form button:hover {
+  border-color: var(--gold-border-strong);
+}
+
+.practice-feedback {
+  flex: 1 1 100%;
+  margin: 0.15rem 0 0;
+  min-height: 1.4em;
+  font-size: 0.98rem;
+}
+
+.practice-feedback.is-ok {
+  color: var(--teal);
+}
+
+.practice-feedback.is-bad {
+  color: var(--gold-strong);
+}
+
+.practice-hint {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .practice-task {
+    padding: 0.75rem 0.7rem 0.85rem;
+  }
+
+  .practice-go {
+    display: block;
+    text-align: center;
+  }
+
+  .practice-form button {
+    flex: 1 1 100%;
+  }
+}
+
+/* 很窄的手机：课文列表的缩进和练习卡片的内边距再收一点，输入框才不会挤成一条。 */
+@media (max-width: 400px) {
+  .note ol.worked,
+  .note ol.practice-list {
+    padding-left: 0.85rem;
+  }
+
+  .worked-answer ol,
+  .worked-answer ul {
+    padding-left: 1rem;
+  }
+
+  .practice-task {
+    padding: 0.55rem 0.5rem 0.65rem;
+  }
+}
+
 .refs li + li {
   margin-top: 0.55rem;
 }

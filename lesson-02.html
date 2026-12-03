@@ -115,6 +115,76 @@
         </div>
       </section>
 
+      <section class="note" id="worked">
+        <h2>例题</h2>
+        <p>下面两道由易到难。先盖住解答自己做，再点「点击查看解答」。</p>
+        <ol class="worked">
+          <li>
+            <p><strong>例 1。</strong>一颗星的方位角是 135°，高度角是 25°。它在你的哪一边，离地平多高？若高度角改成 −8°，按几何高度还看得见吗？</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>方位从正北向东量。90° 是正东，180° 是正南，135° 在两者正中间，是东南。</li>
+                <li>高度角从地平线向上量。25° 表示在地平线以上 25°。</li>
+                <li>−8° 在真地平以下 8°。大气折射大约只有半度，抬不到 8°，所以看不见。</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <p><strong>例 2。</strong>一本天文书写：方位从正南向西量，金星的方位是 +68°，高度是 +15°。改成我们的「从正北向东量」，方位是多少度？高度要不要改？它在罗盘的哪一侧？</p>
+            <details class="answer worked-answer">
+              <summary>点击查看解答</summary>
+              <ol>
+                <li>高度的零点是地平线，和方位从哪边起算无关，仍是 +15°。</li>
+                <li>从正南向西量的 0°，就是我们的 180°（正南）。向西再量 68°，得到 180° + 68° = 248°。</li>
+                <li>225° 是西南，270° 是正西。248° 在这两格之间，偏西，可以说西南偏西。</li>
+                <li>两种习惯始终差 180°。看到「从正南量」的方位，加上 180°，再收进 0° 到 360°，就是这里的方位角。</li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <section class="note" id="practice">
+        <h2>虚拟实践</h2>
+        <p>到虚拟观星里读数，再填回来。点一下星星，画面左上角会写出高度和方位。相差在 ±2° 以内就算对。数字只留在这台浏览器里。</p>
+        <ol class="practice-list">
+          <li class="practice-task">
+            <p class="practice-kicker">练习 1</p>
+            <p>在北京 2027-01-01 21:00 找到天狼星，读出它的高度角和方位角。方位从正北向东量。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2027-01-01T21:00&amp;star=sirius&amp;zoom=1.6">去虚拟观星</a></p>
+            <form class="practice-form" action="#" novalidate data-practice="l2a" data-star="sirius" data-year="2027" data-month="1" data-day="1" data-hour="21" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
+              </label>
+              <label>方位角（度）
+                <input name="az" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">这一刻天狼还在东边，没有到正南。方位应落在 90°（正东）和 180°（正南）之间。高度是正的，大约十几到二十度，还没到中天时的三十多度。</p>
+            </form>
+          </li>
+          <li class="practice-task is-challenge">
+            <p class="practice-kicker">小挑战</p>
+            <p>还是北京、还是天狼。把时间改到 2027-01-02 01:00（同一夜再过约 4 小时），重新读高度角和方位角。看它是不是往西边、往更高处去了。</p>
+            <p><a class="practice-go" href="stargazing.html?city=beijing&amp;time=2027-01-02T01:00&amp;star=sirius&amp;zoom=1.6">去虚拟观星</a></p>
+            <form class="practice-form" action="#" novalidate data-practice="l2b" data-star="sirius" data-year="2027" data-month="1" data-day="2" data-hour="1" data-minute="0" data-lat="40" data-lon="116.4" data-tz="8" data-ask="alt az" data-tol="2">
+              <label>高度角（度）
+                <input name="alt" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
+              </label>
+              <label>方位角（度）
+                <input name="az" type="text" inputmode="text" pattern="[-−+]?[0-9.]*" autocomplete="off">
+              </label>
+              <button type="submit">核对</button>
+              <p class="practice-feedback" role="status"></p>
+              <p class="practice-hint">过了大约四个小时，天狼应升到接近最高，方位转到正南附近（180° 左右），高度比 21:00 更高。若方位还是一百三十多度，那是前一题的方向。</p>
+            </form>
+          </li>
+        </ol>
+        <p class="calc-note">没有 JavaScript 时，「去虚拟观星」仍然能打开预设好的星空，只是这一页不能自动核对。</p>
+      </section>
+
       <section class="note">
         <h2>有趣的事实</h2>
         <ul>
@@ -176,6 +246,8 @@
       </div>
     </footer>
     <script src="horizon.js"></script>
+    <script src="calculator.js"></script>
+    <script src="practice.js"></script>
     <script src="mascot/mascot-persona.js"></script>
     <script src="mascot/mascot-events.js"></script>
     <script src="mascot/quizzes/lesson-02.js"></script>
